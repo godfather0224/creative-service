@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Creative Services | Level Up Your Brand</title>
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00c1;
+            --neon-purple: #9400ff;
+            --dark-bg: #0a0a0c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Neon Background Decorations */
+        .neon-circle {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: var(--neon-purple);
+            filter: blur(180px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--neon-blue);
+            backdrop-filter: blur(10px);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        section {
+            padding: 100px 10% 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .neon-text-blue { text-shadow: 0 0 15px var(--neon-blue); color: var(--neon-blue); }
+        .neon-text-pink { text-shadow: 0 0 15px var(--neon-pink); color: var(--neon-pink); }
+
+        /* Services Grid */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+
+        .service-card {
+            background: #111116;
+            border: 1px solid #333;
+            padding: 20px;
+            border-radius: 20px;
+            transition: 0.4s;
+            text-align: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+
+        .service-card:hover {
+            border-color: var(--neon-blue);
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* VIDEO PROMOTION SECTION */
+        .video-promo-container {
+            width: 100%;
+            max-width: 900px;
+            margin-top: 50px;
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            border: 2px solid var(--neon-purple);
+            box-shadow: 0 0 40px rgba(148, 0, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .video-promo-container img {
+            width: 100%;
+            display: block;
+            filter: brightness(0.6);
+            transition: 0.5s;
+        }
+
+        .video-promo-container:hover img {
+            filter: brightness(0.8);
+            transform: scale(1.02);
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: var(--neon-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px var(--neon-pink);
+            margin-bottom: 15px;
+            font-size: 30px;
+        }
+
+        /* Pricing Table */
+        .pricing-table {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            width: 100%;
+        }
+
+        .price-box {
+            background: #111116;
+            border: 2px solid var(--neon-purple);
+            padding: 45px 30px;
+            border-radius: 25px;
+            width: 320px;
+            text-align: center;
+            transition: 0.4s;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+
+        .price-box:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 0 40px rgba(148, 0, 255, 0.3);
+            border-color: var(--neon-pink);
+        }
+
+        .price-box h3 { color: var(--neon-blue); margin-bottom: 15px; }
+        .price-box .cost { font-size: 2.8rem; font-weight: bold; margin: 25px 0; }
+        .price-box ul { list-style: none; margin-bottom: 30px; color: #bbb; text-align: left; }
+        .price-box ul li { margin: 10px 0; padding-left: 20px; position: relative; }
+        .price-box ul li::before { content: "✓"; position: absolute; left: 0; color: var(--neon-blue); }
+
+        .btn-book {
+            display: inline-block;
+            padding: 12px 25px;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        /* Contact Page */
+        .contact-container {
+            background: #111116;
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid var(--neon-blue);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .contact-method a {
+            color: var(--neon-pink);
+            font-size: 1.4rem;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+        }
+
+        .footer-note {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="neon-circle" style="top: -100px; left: -100px;"></div>
+    <div class="neon-circle" style="bottom: -100px; right: -100px; background: var(--neon-blue);"></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#video-promo">Showcase</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- PAGE 1: HOME (SERVICES) -->
+    <section id="home">
+        <h1 class="neon-text-blue">Online Creative Service</h1>
+        <p style="margin-bottom: 50px; color: #ccc;">Choose a service to level up your brand</p>
+        
+        <div class="services-container">
+            <a href="#pricing" class="service-card">
+                <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=600" alt="Logo">
+                <h3>Logo Design</h3>
+                <p>Identity that sticks.</p>
+            </a>
+            <a href="#pricing" class="service-card">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=600" alt="Web">
+                <h3>Web Development</h3>
+                <p>Clean & Responsive.</p>
+            </a>
+            <a href="#pricing" class="service-card">
+                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=600" alt="Poster">
+                <h3>Poster Design</h3>
+                <p>Visual Impact.</p>
+            </a>
+        </div>
+
+        <!-- NEW VIDEO PROMO AREA -->
+        <div id="video-promo" style="margin-top: 80px; width: 100%; text-align: center;">
+            <h2 class="neon-text-pink">Video Promotion Showcase</h2>
+            <p style="color: #888;">High-Energy Edits for Social Media</p>
+            
+            <a href="#pricing" class="video-promo-container">
+                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1000" alt="Video Promo Service">
+                <div class="play-overlay">
+                    <div class="play-button">▶</div>
+                    <h3 style="text-shadow: 2px 2px 10px black;">WATCH SERVICE DEMO</h3>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- PAGE 2: PRICING -->
+    <section id="pricing">
+        <h2 class="neon-text-pink">Our Packages</h2>
+        <div class="pricing-table">
+            <a href="#contact" class="price-box">
+                <h3>Startup Starter</h3>
+                <div class="cost">RM 350</div>
+                <ul><li>1 Logo</li><li>2 Posters</li></ul>
+                <div class="btn-book">BOOK NOW</div>
+            </a>
+            <a href="#contact" class="price-box" style="border-color: var(--neon-pink);">
+                <h3>Growth Essentials</h3>
+                <div class="cost">RM 450</div>
+                <ul><li>2 Logos</li><li>5 Posters</li><li>1 Video Edit</li></ul>
+                <div class="btn-book">BOOK NOW</div>
+            </a>
+            <a href="#contact" class="price-box">
+                <h3>Professional Pro</h3>
+                <div class="cost">RM 550</div>
+                <ul><li>Website (HTML/JS)</li><li>Full Branding</li><li>Premium Video</li></ul>
+                <div class="btn-book">BOOK NOW</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- PAGE 3: CONTACT -->
+    <section id="contact">
+        <h2 class="neon-text-blue">Start Your Project</h2>
+        <div class="contact-container">
+            <div class="contact-method">
+                <strong>Project Leader</strong>
+                <a href="https://wa.me/60125119460">Logeswaran: 012-511 9460</a>
+            </div>
+            <div class="contact-method">
+                <strong>Lead Designer</strong>
+                <a href="https://wa.me/60166055244">Puvilan: 016-605 5244</a>
+            </div>
+            <div class="contact-method">
+                <strong>Creative Lead</strong>
+                <a href="https://wa.me/601136601271">Surash: 011-3660 1271</a>
+            </div>
+        </div>
+        <div class="footer-note">© 2026 Online Creative Service Business.</div>
+    </section>
+
+</body>
+</html>
